@@ -49,7 +49,10 @@ on, reading diffs, and pressing merge.
    machines instead of paid CI minutes. See [docs/home-lab.md](docs/home-lab.md).
 4. **Use a local model for the boring calls.** Summaries, triage and simple yes/no
    checks go to a self-hosted LLM. See [docs/local-llm.md](docs/local-llm.md).
-5. **A human merges.** Agents can propose; only I approve anything that ships, and
+5. **Measure everything.** Agent cost, test time, app latency and machine health
+   all flow into one telemetry stack and one alerts channel.
+   See [docs/telemetry.md](docs/telemetry.md).
+6. **A human merges.** Agents can propose; only I approve anything that ships, and
    anything risky needs an explicit go.
 
 ## What kinds of projects this suits
@@ -102,6 +105,7 @@ More detail in [docs/example-projects.md](docs/example-projects.md).
 | [Coding agents](docs/agents.md) | How Claude and Codex are used, and the guardrails around them |
 | [Home lab](docs/home-lab.md) | Machine roles and how build/test jobs are routed |
 | [Local LLM](docs/local-llm.md) | What a small self-hosted model is good for, and what it is not |
+| [Telemetry and monitoring](docs/telemetry.md) | OpenTelemetry, Grafana, Zabbix, Uptime Kuma and the alert paths, with a diagram |
 | [Projects](docs/example-projects.md) | RehkopfPilot, KeepMoving, and how the loop applies to driver-assistance, Android and home automation work |
 | [Lessons learned](docs/lessons-learned.md) | What went wrong along the way, and what changed because of it |
 
