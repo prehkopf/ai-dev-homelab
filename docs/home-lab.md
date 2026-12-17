@@ -17,6 +17,23 @@ The exact hardware does not matter much; roles do.
 | Local LLM host | Any machine with enough VRAM or RAM for a small model | Triage, summaries, routine decisions (see [local-llm.md](local-llm.md)) |
 | Spare compute | Old laptops, single-board computers, test phones | Device tests, emulators, overflow jobs, staging services |
 
+## My current setup
+
+Nothing exotic, mostly hardware I already had:
+
+| Machine | Role |
+| --- | --- |
+| Gaming desktop with an RTX 3090 | Main workstation, GPU jobs, local LLM (Ollama with 12B to 14B models), Android builds |
+| Recent laptop (Core Ultra 7, 64 GB RAM) | Test runner: isolated, non-root WSL 2 Ubuntu instances run test suites over SSH |
+| Old i7-4790K desktop, repurposed | Ubuntu Server build box for light, code-only checks |
+| Small always-on VM hosts | Home Assistant, monitoring (Zabbix, Uptime Kuma) |
+| NAS | Backups and shared storage |
+| Pixel phone and a comma four | Real-device testing for the Android app and the openpilot build |
+
+Machines reach each other over a private [Tailscale](https://tailscale.com/)
+network, and the infrastructure itself lives in its own repo, where agents may
+propose changes but never apply them to live machines.
+
 ## The dispatcher
 
 A small dispatcher sits between the git host and the machines. Its job is simple:

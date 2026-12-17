@@ -5,6 +5,10 @@
 - **Most of the time is waiting, not coding.** Once timings were recorded, test runs
   and queueing dwarfed the time agents spent writing code. Moving suites onto idle
   home machines was the biggest speed-up.
+- **A busy desktop is a slow test runner.** One project's full suite took anywhere
+  from 17 to 60 minutes on the main desktop while it was also building and running
+  models. The same suite took about 30 seconds in a clean WSL instance on the laptop.
+  Spreading work across idle machines beat buying faster hardware.
 - **Two sessions, one file, bad day.** Without a claim or lock step, parallel agents
   happily edited the same file. A simple "claim before you start" rule fixed it.
 - **Agents will say tests pass.** Requiring the actual command and output in the pull

@@ -54,14 +54,26 @@ on, reading diffs, and pressing merge.
 
 ## What kinds of projects this suits
 
-The same loop works across very different codebases. A few illustrative categories
-(no private project details here):
+The same loop works across very different codebases. Two real ones:
+
+- **[RehkopfPilot](https://github.com/prehkopf/openpilot)** (public): my
+  [openpilot](https://github.com/commaai/openpilot) build for a Honda Odyssey,
+  combining sunnypilot, MVL's Honda branch and brikowski's Odyssey tuning. Agents
+  write much of the integration and test work; every change is merged by a person
+  and test-driven before it reaches the daily-driver branch.
+- **KeepMoving** (Android app, private source,
+  [public privacy policy](https://prehkopf.github.io/keepmoving/privacy/)): a
+  driving co-pilot app plus a home server that watches the route for traffic and
+  suggests a way around. Around 2,500 automated tests run on home lab machines
+  before anything merges.
+
+And the general categories it suits:
 
 | Project type | Example | Where the home lab helps |
 | --- | --- | --- |
-| Driver-assistance software | [openpilot](https://github.com/commaai/openpilot) (public, open source) | Long-running replay and simulation tests on the GPU box |
-| Android apps | Any Kotlin/Gradle app | Gradle builds on a fast workstation, emulator or real-device tests on spare hardware |
-| Home automation | [Home Assistant](https://www.home-assistant.io/) configs and custom integrations | Config checks and integration tests against a staging instance, not the live house |
+| Driver-assistance software | [openpilot](https://github.com/commaai/openpilot) and forks of it | Replay tests of recorded drives on the GPU box |
+| Android apps | Kotlin/Compose apps | Gradle builds on a fast workstation, emulator or real-device tests on spare hardware |
+| Home automation | [Home Assistant](https://www.home-assistant.io/) configs and custom integrations | Config checks against a staging instance, not the live house |
 
 More detail in [docs/example-projects.md](docs/example-projects.md).
 
@@ -90,7 +102,7 @@ More detail in [docs/example-projects.md](docs/example-projects.md).
 | [Coding agents](docs/agents.md) | How Claude and Codex are used, and the guardrails around them |
 | [Home lab](docs/home-lab.md) | Machine roles and how build/test jobs are routed |
 | [Local LLM](docs/local-llm.md) | What a small self-hosted model is good for, and what it is not |
-| [Example projects](docs/example-projects.md) | How the loop applies to driver-assistance, Android and home automation work |
+| [Projects](docs/example-projects.md) | RehkopfPilot, KeepMoving, and how the loop applies to driver-assistance, Android and home automation work |
 | [Lessons learned](docs/lessons-learned.md) | What went wrong along the way, and what changed because of it |
 
 Starter templates you can copy: [task card](templates/task-card.md),
