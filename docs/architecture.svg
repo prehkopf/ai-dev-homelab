@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>AI-assisted development with a home lab: workflow overview</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-llm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="560" rx="16" fill="#ffffff"/>
+
+  <text x="40" y="44" font-size="20" font-weight="700" fill="#0f172a">From backlog to verified change</text>
+  <text x="40" y="68" font-size="13" fill="#64748b">Cloud agents write the code. Self-hosted machines check it. A human decides what ships.</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="40" y="100" width="180" height="110" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="130" y="135" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Work board</text>
+    <text x="130" y="160" font-size="12" fill="#475569" text-anchor="middle">Small, testable</text>
+    <text x="130" y="176" font-size="12" fill="#475569" text-anchor="middle">task cards with</text>
+    <text x="130" y="192" font-size="12" fill="#475569" text-anchor="middle">acceptance criteria</text>
+  </g>
+  <g>
+    <rect x="280" y="100" width="180" height="110" rx="12" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="370" y="135" font-size="15" font-weight="700" fill="#1e1b4b" text-anchor="middle">Developer</text>
+    <text x="370" y="160" font-size="12" fill="#4338ca" text-anchor="middle">Picks priorities,</text>
+    <text x="370" y="176" font-size="12" fill="#4338ca" text-anchor="middle">reviews diffs,</text>
+    <text x="370" y="192" font-size="12" fill="#4338ca" text-anchor="middle">approves merges</text>
+  </g>
+  <g>
+    <rect x="520" y="100" width="200" height="110" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="620" y="135" font-size="15" font-weight="700" fill="#7c2d12" text-anchor="middle">Cloud coding agents</text>
+    <rect x="540" y="150" width="75" height="26" rx="13" fill="#ffffff" stroke="#fdba74"/>
+    <text x="577" y="168" font-size="12" font-weight="600" fill="#9a3412" text-anchor="middle">Claude</text>
+    <rect x="625" y="150" width="75" height="26" rx="13" fill="#ffffff" stroke="#fdba74"/>
+    <text x="662" y="168" font-size="12" font-weight="600" fill="#9a3412" text-anchor="middle">Codex</text>
+    <text x="620" y="197" font-size="12" fill="#9a3412" text-anchor="middle">One branch per task</text>
+  </g>
+  <g>
+    <rect x="780" y="100" width="180" height="110" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="870" y="135" font-size="15" font-weight="700" fill="#14532d" text-anchor="middle">Git host</text>
+    <text x="870" y="160" font-size="12" fill="#15803d" text-anchor="middle">Branches and</text>
+    <text x="870" y="176" font-size="12" fill="#15803d" text-anchor="middle">pull requests;</text>
+    <text x="870" y="192" font-size="12" fill="#15803d" text-anchor="middle">single source of truth</text>
+  </g>
+
+  <line x1="220" y1="155" x2="276" y2="155" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="155" x2="516" y2="155" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="720" y1="155" x2="776" y2="155" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Down to dispatcher -->
+  <line x1="870" y1="210" x2="870" y2="266" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="880" y="243" font-size="11" fill="#64748b">push</text>
+
+  <g>
+    <rect x="760" y="270" width="200" height="100" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="860" y="303" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Build and test</text>
+    <text x="860" y="321" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">dispatcher</text>
+    <text x="860" y="345" font-size="12" fill="#475569" text-anchor="middle">Routes each job to the</text>
+    <text x="860" y="361" font-size="12" fill="#475569" text-anchor="middle">right machine</text>
+  </g>
+
+  <!-- Feedback loop -->
+  <path d="M760,320 L620,320 L620,214" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-accent)"/>
+  <text x="632" y="292" font-size="11" fill="#b45309">results and failures;</text>
+  <text x="632" y="306" font-size="11" fill="#b45309">agent fixes and reruns</text>
+
+  <!-- Home lab -->
+  <rect x="40" y="400" width="920" height="130" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="1.5" stroke-dasharray="2 0"/>
+  <text x="940" y="425" font-size="14" font-weight="700" fill="#0f172a" text-anchor="end">Home lab (self-hosted compute)</text>
+
+  <g>
+    <rect x="60" y="440" width="200" height="74" rx="10" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="160" y="468" font-size="13" font-weight="700" fill="#4c1d95" text-anchor="middle">Local LLM host</text>
+    <text x="160" y="488" font-size="11" fill="#6d28d9" text-anchor="middle">Triage, summaries, routine</text>
+    <text x="160" y="503" font-size="11" fill="#6d28d9" text-anchor="middle">yes/no calls, no API cost</text>
+  </g>
+  <g>
+    <rect x="280" y="440" width="200" height="74" rx="10" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="380" y="468" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">GPU workstation</text>
+    <text x="380" y="488" font-size="11" fill="#1d4ed8" text-anchor="middle">Heavy builds, model</text>
+    <text x="380" y="503" font-size="11" fill="#1d4ed8" text-anchor="middle">inference, simulation</text>
+  </g>
+  <g>
+    <rect x="500" y="440" width="200" height="74" rx="10" fill="#ffffff" stroke="#86efac"/>
+    <text x="600" y="468" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">Build/test runners</text>
+    <text x="600" y="488" font-size="11" fill="#15803d" text-anchor="middle">Laptops and mini PCs</text>
+    <text x="600" y="503" font-size="11" fill="#15803d" text-anchor="middle">running test suites</text>
+  </g>
+  <g>
+    <rect x="720" y="440" width="220" height="74" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="830" y="468" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Spare compute</text>
+    <text x="830" y="488" font-size="11" fill="#475569" text-anchor="middle">Devices, emulators, bench</text>
+    <text x="830" y="503" font-size="11" fill="#475569" text-anchor="middle">hardware, overflow jobs</text>
+  </g>
+
+  <line x1="860" y1="370" x2="860" y2="398" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Local LLM back to board -->
+  <path d="M130,440 L130,214" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-llm)"/>
+  <text x="140" y="300" font-size="11" fill="#6d28d9">status notes,</text>
+  <text x="140" y="314" font-size="11" fill="#6d28d9">suggested next cards</text>
+</svg>
